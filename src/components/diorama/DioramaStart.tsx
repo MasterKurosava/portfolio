@@ -20,12 +20,11 @@ export function DioramaStart() {
     // Before start(), so every effect reads its held threshold when it is created.
     const held = hold();
     const app = start({
-      // The canvas lives under the page: text stays on top, and the stream and the scenes draw
-      // through the transparent page background.
+      // The canvas lives under the page and is clear: text stays on top, and the colour of each
+      // chapter (CSS, below the canvas) shows around the objects of its set.
       canvas: "behind",
-      background: "#121110",
       lenis,
-      transitions: { cover: { name: "curtain", color: "#121110", accent: "#f2b45a", duration: 0.7 } },
+      transitions: { cover: { name: "curtain", color: "#ff5a36", accent: "#ffc928", duration: 0.7 } },
       // Photos, plates and type are drawn on the canvas, so its pixel ratio is their sharpness.
       // The library's bounds (1 on low, 1.5 on medium) turn them soft on a scaled screen, and on a
       // 144 Hz monitor a 10 ms frame already counts as slow and steps the tier down. The tiers

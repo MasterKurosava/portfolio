@@ -2,21 +2,21 @@
 import type { EffectEntries } from '@dioramajs/diorama'
 
 export const effects: EffectEntries = {
-  assembly: { load: () => import('./effects/assembly'), params: { items: 'img', row: 'li', deck: 0.46, gap: 0.16, tilt: 56, turn: 38, lift: 40 } },
-  chain: { load: () => import('./effects/chain'), params: { color: { '~kind': 'color', value: '#8b7bff' }, color2: { '~kind': 'color', value: '#4fe3ff' }, period: 2.5, hash: true, reflection: true } },
-  city: { load: () => import('./effects/city'), params: { lit: { '~kind': 'color', value: '#efbb62' }, warm: { '~kind': 'color', value: '#fff0d4' }, haze: { '~kind': 'color', value: '#201a14' }, night: { '~kind': 'color', value: '#121110' } } },
-  crisp: () => import('./effects/crisp'),
-  'light-portrait': { load: () => import('./effects/light-portrait'), params: { sweep: 1.5, focus: 2.1, blur: 14, zoom: 1.06, delay: 0.1 }, intro: true },
-  stream: { load: () => import('./effects/stream'), params: { color: { '~kind': 'color', value: '#f2b45a' }, hot: { '~kind': 'color', value: '#fff0d2' }, density: 1, speed: 0.012, width: 34, front: false } },
+  'set-blocks': () => import('./effects/set-blocks'),
+  'set-city': () => import('./effects/set-city'),
+  'set-hero': { load: () => import('./effects/set-hero'), intro: true },
+  'set-market': () => import('./effects/set-market'),
+  'set-phone': () => import('./effects/set-phone'),
+  'set-stack': () => import('./effects/set-stack'),
 }
 
 declare module '@dioramajs/diorama' {
   interface SiteEffects {
-    assembly: typeof import('./effects/assembly').default
-    chain: typeof import('./effects/chain').default
-    city: typeof import('./effects/city').default
-    crisp: typeof import('./effects/crisp').default
-    'light-portrait': typeof import('./effects/light-portrait').default
-    stream: typeof import('./effects/stream').default
+    'set-blocks': typeof import('./effects/set-blocks').default
+    'set-city': typeof import('./effects/set-city').default
+    'set-hero': typeof import('./effects/set-hero').default
+    'set-market': typeof import('./effects/set-market').default
+    'set-phone': typeof import('./effects/set-phone').default
+    'set-stack': typeof import('./effects/set-stack').default
   }
 }

@@ -13,25 +13,21 @@ export function Header({ content: c }: { content: Content }) {
   ] as const;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--hair)] bg-paper">
-      <div className="mx-auto flex h-14 max-w-[1424px] items-center gap-4 px-4 md:px-8">
-        <Link href="/" className="flex items-baseline gap-2 font-bold tracking-[-0.01em] no-underline">
-          <span className="text-[0.9375rem]">{c.hero.name}</span>
+    <header className="site-head">
+      <div className="site-bar">
+        <Link href="/" className="site-name">
+          {c.hero.name}
         </Link>
-        <nav aria-label={c.ui.menu} className="ml-6 hidden lg:block">
-          <ul className="flex gap-6 text-[0.9375rem] text-ink-soft">
+        <nav aria-label={c.ui.menu}>
+          <ul className="site-nav">
             {nav.map(([id, label]) => (
               <li key={id}>
-                <Link href={`/#${id}`} className="no-underline transition-colors hover:text-ink">
-                  {label}
-                </Link>
+                <Link href={`/#${id}`}>{label}</Link>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <LocaleLink locale={other} label={c.ui.lang.other} title={c.ui.lang.otherName} />
-        </div>
+        <LocaleLink locale={other} label={c.ui.lang.other} title={c.ui.lang.otherName} />
       </div>
     </header>
   );

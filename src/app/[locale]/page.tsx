@@ -3,6 +3,7 @@ import { resolveSiteOrigin } from "@/lib/site";
 import { ProfileJsonLd } from "@/components/seo/PersonJsonLd";
 import { getContent } from "@/content";
 import { Hero } from "@/components/home/Hero";
+import { FactsSheet } from "@/components/home/FactsSheet";
 import { WorkSheet } from "@/components/home/WorkSheet";
 import { StackSheet } from "@/components/home/StackSheet";
 import { ProjectsSheet } from "@/components/home/ProjectsSheet";
@@ -17,6 +18,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <ProfileJsonLd content={c} origin={origin} />
       <Hero content={c} />
+      <FactsSheet content={c} />
       <WorkSheet content={c} />
       <StackSheet content={c} />
       <ProjectsSheet content={c} />

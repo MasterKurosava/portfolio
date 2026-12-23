@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geologica, JetBrains_Mono } from "next/font/google";
+import { Dela_Gothic_One, JetBrains_Mono, Onest } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -14,10 +14,19 @@ import { Loader } from "@/components/layout/Loader";
 import { Designations } from "@/components/diorama/Designations";
 import { PersonJsonLd } from "@/components/seo/PersonJsonLd";
 import "../globals.css";
+import "../sets.css";
 
-const geologica = Geologica({
+const onest = Onest({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-geologica",
+  variable: "--font-onest",
+  display: "swap",
+});
+
+/** The display face: the letters of the sets are cut from the same type (src/sets/letters.json). */
+const dela = Dela_Gothic_One({
+  subsets: ["latin", "cyrillic"],
+  weight: "400",
+  variable: "--font-dela",
   display: "swap",
 });
 
@@ -34,8 +43,8 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#121110",
-  colorScheme: "dark",
+  themeColor: "#ff5a36",
+  colorScheme: "light",
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -96,13 +105,11 @@ export default async function LocaleLayout({
   const origin = await resolveSiteOrigin();
 
   return (
-    <html lang={locale} className={`${geologica.variable} ${jetbrains.variable}`} data-loading="">
+    <html lang={locale} className={`${onest.variable} ${dela.variable} ${jetbrains.variable}`} data-loading="">
       <body>
-        <Loader name={c.hero.name} />
+        <Loader />
         <PersonJsonLd content={c} origin={origin} />
         <NextIntlClientProvider locale={locale} messages={{}}>
-          {/* First in the page: the stream under every copy. Last: its lifted part over them. */}
-          <div className="stream-field" data-dio="stream" data-dio-load="eager" aria-hidden />
           <a href="#main" className="skip-link">
             {c.ui.skip}
           </a>
@@ -111,7 +118,6 @@ export default async function LocaleLayout({
           <Footer content={c} />
           <ActionBar content={c} />
           <Designations />
-          <div className="stream-field" data-dio="stream" data-dio-front="true" data-dio-load="eager" aria-hidden />
           <DioramaStart />
         </NextIntlClientProvider>
       </body>

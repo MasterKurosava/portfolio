@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
-/* Dark stage: theatre black with a warm cast, off-white type, one amber stage light. */
+/* Paper of the inner pages: a light tint of the first screen's paint. The home page's chapters
+   carry their own colours (sets.css). */
 :root {
-  --paper: oklch(0.165 0.006 70);
-  --paper-deep: oklch(0.205 0.007 70);
-  --paper-raised: oklch(0.235 0.008 70);
-  --ink: oklch(0.955 0.008 85);
-  --ink-soft: oklch(0.82 0.01 80);
-  --ink-mute: oklch(0.67 0.012 80);
-  --hair: color-mix(in oklch, var(--ink) 11%, transparent);
-  --rule: color-mix(in oklch, var(--ink) 22%, transparent);
-  --spot: oklch(0.82 0.135 72);
-  --spot-strong: oklch(0.86 0.14 76);
-  --spot-ink: oklch(0.21 0.03 60);
+  --paper: #fff0ea;
+  --paper-deep: #ffe3d9;
+  --paper-raised: #ffd9cc;
+  --ink: #260c05;
+  --ink-soft: #57301f;
+  --ink-mute: #7a4a38;
+  --hair: color-mix(in oklch, var(--ink) 14%, transparent);
+  --rule: color-mix(in oklch, var(--ink) 34%, transparent);
+  --spot: #c22d0a;
+  --spot-strong: #a32407;
+  --spot-ink: #fff4ee;
   --glow: color-mix(in oklch, var(--spot) 16%, transparent);
   --page-max: 1280px;
   --gutter: clamp(20px, 5vw, 64px);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -28,7 +29,7 @@
   --color-spot: var(--spot);
   --color-spot-ink: var(--spot-ink);
   --color-hair: var(--hair);
-  --font-sans: var(--font-geologica), system-ui, sans-serif;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
@@ -58,7 +59,7 @@ html {
 body {
   margin: 0;
   min-height: 100svh;
-  font-family: var(--font-geologica), system-ui, sans-serif;
+  font-family: var(--font-onest), system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.62;
   /* Transparent: the Diorama canvas draws under the page; html carries the colour without it. */
@@ -280,25 +281,6 @@ body {
   flex: none;
 }
 
-/* The button the line of light ends on: it warms up once the line has run around it. */
-.btn-end {
-  transition:
-    box-shadow 0.9s ease,
-    background-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.btn-end[data-lit="true"] {
-  box-shadow:
-    0 0 0 1px color-mix(in oklch, var(--spot-strong) 70%, white),
-    0 0 28px -4px color-mix(in oklch, var(--spot) 70%, transparent);
-}
-
-@media (hover: hover) {
-  .btn-end[data-lit="true"]:hover {
-    transform: translateY(-1px);
-  }
-}
 
 .link {
   color: var(--ink);
@@ -315,12 +297,6 @@ body {
 /* No fill and no frame: the canvas under the page draws the visual through it, in the open. */
 .figure-field {
   position: relative;
-}
-
-.stream-field {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
 }
 
 .quote {
@@ -353,25 +329,26 @@ body {
 /* Phone action bar. */
 .action-bar {
   position: fixed;
-  inset: auto 0 0 0;
+  inset: auto 12px calc(12px + env(safe-area-inset-bottom));
   z-index: 40;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-  background: var(--paper);
-  border-top: 1px solid var(--hair);
-  transform: translateY(110%);
+  padding: 6px;
+  border-radius: 999px;
+  background: #260800;
+  transform: translateY(160%);
   transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.action-bar::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 100% 0;
-  height: 24px;
-  background: linear-gradient(to top, var(--paper), transparent);
-  pointer-events: none;
+.action-bar .btn {
+  border-color: transparent;
+  color: #fff1e6;
+}
+
+.action-bar .btn-primary {
+  background: #ff5a36;
+  color: #260800;
 }
 
 .action-bar[data-shown="true"] {
@@ -1204,15 +1181,12 @@ html.lenis {
  * (an opacity-0 wait of 3 s played the first second of both intros unseen, then they popped in).
  */
 
-/*
- * The loader (components/layout/Loader): the stage before the page. A beam draws the monogram,
- * a thin line fills with the loading progress (--p), the name fades in under it. When the first
- * screen is ready it rises like a curtain with a line of light on its lower edge. Without a script
- * it fades out after 8 s on its own.
- */
+/* The loader: the paint of the first screen with three toy blocks hopping on it. When it goes, the
+   same colour stays and the letters drop onto it, so there is no cut between the two. */
 html[data-loading] {
   overflow: hidden;
 }
+
 .loader {
   position: fixed;
   inset: 0;
@@ -1220,192 +1194,82 @@ html[data-loading] {
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 1.75rem;
-  background:
-    radial-gradient(60% 46% at 50% 44%, rgb(242 180 90 / 0.07), transparent 70%),
-    #121110;
-  transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
-  animation: loader-gone 0.6s ease 8s forwards;
-  /* Its own layer from the first paint, so the lift starts without rastering the whole screen. */
-  will-change: transform;
+  gap: 1.5rem;
+  background: #ff5a36;
+  transition: opacity 0.3s ease;
+  /* Without a script it leaves on its own. */
+  animation: loader-gone 0.4s ease 8s forwards;
 }
-.loader::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #f2b45a 18%, #ffe6bd 50%, #f2b45a 82%, transparent);
-  box-shadow:
-    0 0 14px 1px rgb(242 180 90 / 0.7),
-    0 0 48px 6px rgb(242 180 90 / 0.25);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
+
 html:not([data-loading]) .loader {
-  transform: translateY(-101%);
+  opacity: 0;
   pointer-events: none;
 }
-html:not([data-loading]) .loader::after {
-  opacity: 1;
-}
+
 .loader[data-done] {
   display: none;
 }
-/*
- * The monogram is drawn once and never repainted: a window opens over it left to right with a
- * beam on its edge (two opposite translations that cancel out for the monogram), and a halo
- * breathes behind it by opacity. A stroke-dashoffset draw and an animated drop-shadow repaint on
- * the main thread, so they stuttered while the page hydrated and the 3D started.
- */
-.loader-mark {
-  position: relative;
-  width: clamp(104px, 18vw, 148px);
-  aspect-ratio: 142 / 82;
+
+.loader-blocks {
+  display: flex;
+  gap: 10px;
 }
-.loader-mark svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+
+.loader-blocks span {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: #fff1e6;
+  animation: loader-hop 0.9s cubic-bezier(0.3, 0, 0.4, 1) infinite;
 }
-.loader-mark path {
-  fill: none;
-  stroke: #f2b45a;
-  stroke-width: 3.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 5px rgb(242 180 90 / 0.65));
+
+.loader-blocks span:nth-child(2) {
+  background: #ffc928;
+  animation-delay: 0.12s;
 }
-.loader-wipe,
-.loader-wipe-in,
-.loader-beam,
-.loader-halo {
-  position: absolute;
-  inset: 0;
-  display: block;
+
+.loader-blocks span:nth-child(3) {
+  background: #260800;
+  animation-delay: 0.24s;
 }
-.loader-wipe {
-  overflow: hidden;
-  transform: translateX(-100%);
-  animation: loader-open 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
-}
-.loader-wipe-in {
-  transform: translateX(100%);
-  animation: loader-open 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
-}
-.loader-beam {
-  inset: -16% 0;
-  opacity: 0;
-  transform: translateX(-100%);
-  animation:
-    loader-open 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards,
-    loader-beam 1.5s linear 0.2s forwards;
-}
-.loader-beam::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: -1px;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, transparent, #ffe6bd 28%, #fff8ec 50%, #ffe6bd 72%, transparent);
-  box-shadow: 0 0 12px 2px rgb(242 180 90 / 0.7);
-}
-.loader-halo {
-  inset: -60% -35%;
-  background: radial-gradient(closest-side, rgb(242 180 90 / 0.2), transparent);
-  opacity: 0;
-  animation: loader-breathe 2.6s ease-in-out 1.7s infinite;
-}
+
 .loader-line {
-  position: relative;
-  width: min(220px, 52vw);
-  height: 1px;
+  width: 122px;
+  height: 4px;
+  border-radius: 4px;
   overflow: hidden;
-  background: rgb(242 180 90 / 0.14);
+  background: #d93d1b;
 }
+
 .loader-line span {
-  position: absolute;
-  inset: 0;
-  background: #f2b45a;
-  box-shadow: 0 0 10px rgb(242 180 90 / 0.8);
+  display: block;
+  height: 100%;
+  background: #fff1e6;
   transform: scaleX(var(--p, 0));
   transform-origin: left;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.loader-line::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 35%;
-  background: linear-gradient(90deg, transparent, rgb(255 230 189 / 0.9), transparent);
-  animation: loader-sweep 1.7s ease-in-out infinite;
-}
-.loader-name {
-  margin: 0;
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  color: rgb(243 238 228 / 0.6);
-  opacity: 0;
-  animation: loader-in 0.9s ease 1s forwards;
-}
-@keyframes loader-open {
-  to {
-    transform: translateX(0);
+
+@keyframes loader-hop {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+  28% {
+    transform: translateY(-26px) rotate(90deg);
   }
 }
-@keyframes loader-beam {
-  8%,
-  82% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-@keyframes loader-breathe {
-  50% {
-    opacity: 1;
-  }
-}
-@keyframes loader-sweep {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(300%);
-  }
-}
-@keyframes loader-in {
-  to {
-    opacity: 1;
-  }
-}
+
 @keyframes loader-gone {
   to {
     opacity: 0;
     visibility: hidden;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .loader {
-    transition: opacity 0.4s ease;
-  }
-  html:not([data-loading]) .loader {
-    transform: none;
-    opacity: 0;
-  }
-  .loader-wipe,
-  .loader-wipe-in {
-    animation: none;
-    transform: none;
-  }
-  .loader-beam,
-  .loader-halo {
-    display: none;
-  }
-  .loader-line::after {
+  .loader-blocks span {
     animation: none;
   }
 }

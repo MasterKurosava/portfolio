@@ -112,10 +112,10 @@ export const en: Content = {
       ],
       parts: {
         sync: {
-          figure: "Seven markets of one catalog. The arcs start in Moscow, where the head office is.",
+          figure: "Each island is one market. Scroll and they join into one city.",
           key: "100,000+",
           keyLabel: "listings a day",
-          cityAlt: "A night city whose windows light up as you scroll",
+          cityAlt: "Seven islands with buildings, one per market, slide together into one city and its windows light up",
           cityCaption: "That's how many catalog listings the sync updates every day, with nobody typing. In this city, every window is one of them.",
           markers: {
             msk: "Moscow",
@@ -131,6 +131,7 @@ export const en: Content = {
       link: "More about my work at Whitewill",
     },
     voton: {
+      setAlt: "Loose blocks climb into one big cube",
       title: "VOTON: a Web3 platform from scratch",
       meta: "Frontend developer · 01.2023 – 03.2024 · Canada",
       text: [
@@ -148,6 +149,7 @@ export const en: Content = {
         "In the admin panel sellers set up repricing and **watched the market in real time**. The infrastructure ran on Docker and GitLab CI/CD.",
       ],
       figure: "How repricing works: the seller's price stays just under the competitor's. Illustrative data.",
+      setAlt: "Two market stalls with price boards: the competitor changes the price, the seller answers a little lower, and the buyers walk over",
       chart: {
         caption: "Product price over a day, KZT",
         time: "Time",
@@ -211,7 +213,8 @@ export const en: Content = {
   stack: {
     title: "Stack",
     intro: "Four layers of a product, and **I write all four**.",
-    figure: "The plates show simplified examples of code and schemas, not Whitewill's code. The assembly is drawn by an effect written for this site.",
+    figure: "A product in four floors.",
+    setAlt: "Four floors one above another: interface windows, server racks, databases, containers with a crane",
     parts: [
       {
         pos: "1",
@@ -258,6 +261,8 @@ export const en: Content = {
         { value: "47", label: "KB at start, gzip" },
       ],
       figure: "Diorama effects: a model taken apart, fire, a globe, melting letters, neon, cubes.",
+      tryPick: "Effect",
+      tryWord: "Your word",
       links: { docs: "Docs", repo: "GitHub", npm: "npm", page: "How Diorama is built" },
     },
     intouch: {

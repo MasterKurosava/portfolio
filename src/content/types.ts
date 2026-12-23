@@ -82,6 +82,7 @@ export interface Content {
       link: string;
     };
     voton: {
+      setAlt: string;
       title: string;
       meta: string;
       text: string[];
@@ -93,6 +94,8 @@ export interface Content {
       meta: string;
       text: string[];
       figure: string;
+      /** What the 3D set shows, for screen readers. */
+      setAlt: string;
       chart: { caption: string; time: string; competitor: string; seller: string; rows: [string, number, number][] };
     };
     quotes: { whitewill: Quote; voton: Quote; teknolab: Quote };
@@ -101,6 +104,7 @@ export interface Content {
     title: string;
     intro: string;
     figure: string;
+    setAlt: string;
     parts: { pos: string; title: string; text: string; items: string; plateAlt: string }[];
   };
   projects: {
@@ -111,6 +115,9 @@ export interface Content {
       text: string[];
       numbers: { value: string; label: string }[];
       figure: string;
+      /** Labels of the live bench: the effect buttons and the word field. */
+      tryPick: string;
+      tryWord: string;
       links: { docs: string; repo: string; npm: string; page: string };
     };
     intouch: { title: string; text: string; figure: string; desktopAlt: string; mobileAlt: string; link: string };

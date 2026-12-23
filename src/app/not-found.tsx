@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Geologica } from "next/font/google";
+import { Onest } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
 // Same options as the locale layout, so both resolve to the same font files.
-const geologica = Geologica({
+const onest = Onest({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-geologica",
+  variable: "--font-onest",
   display: "swap",
 });
 
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
  */
 export default function RootNotFound() {
   return (
-    <html lang="ru" className={geologica.variable}>
+    <html lang="ru" className={onest.variable}>
       <body>
         <main>
           <section aria-labelledby="not-found-title" className="sheet">
