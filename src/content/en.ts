@@ -14,11 +14,6 @@ export const en: Content = {
     nav: { spec: "In short", work: "Experience", stack: "Stack", projects: "Own projects", contact: "Contact" },
     menu: "Sections",
     lang: { label: "Language", other: "RU", otherName: "Русский" },
-    designations: {
-      show: "Show markup",
-      hide: "Hide markup",
-      hint: "Labels everything Diorama draws with the attribute that draws it.",
-    },
     of: "of",
     doc: "Portfolio",
     developer: "Drawn by",
@@ -293,7 +288,6 @@ export const en: Content = {
   },
   footer: {
     made: "Built with Diorama",
-    source: "Source code",
     diorama: "dioramajs.dev",
   },
 };

@@ -21,11 +21,6 @@ export const ru: Content = {
     nav: { spec: "Коротко", work: "Опыт", stack: "Стек", projects: "Свои проекты", contact: "Связь" },
     menu: "Разделы",
     lang: { label: "Язык", other: "EN", otherName: "English" },
-    designations: {
-      show: "Показать разметку",
-      hide: "Скрыть разметку",
-      hint: "Подписывает всё, что рисует Diorama, атрибутом, который это рисует.",
-    },
     of: "из",
     doc: "Портфолио",
     developer: "Разраб.",
@@ -299,7 +294,6 @@ export const ru: Content = {
   },
   footer: {
     made: "Сайт собран на Diorama",
-    source: "Исходный код",
     diorama: "dioramajs.dev",
   },
 };

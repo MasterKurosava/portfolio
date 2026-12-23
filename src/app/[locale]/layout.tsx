@@ -11,7 +11,6 @@ import { Footer } from "@/components/layout/Footer";
 import { ActionBar } from "@/components/layout/ActionBar";
 import { DioramaStart } from "@/components/diorama/DioramaStart";
 import { Loader } from "@/components/layout/Loader";
-import { Designations } from "@/components/diorama/Designations";
 import { PersonJsonLd } from "@/components/seo/PersonJsonLd";
 import "../globals.css";
 import "../sets.css";
@@ -117,7 +116,6 @@ export default async function LocaleLayout({
           <main id="main">{children}</main>
           <Footer content={c} />
           <ActionBar content={c} />
-          <Designations />
           <DioramaStart />
         </NextIntlClientProvider>
       </body>

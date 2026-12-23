@@ -27,7 +27,7 @@ const PRINT_CSS = `
   }
   html, body { background: #fff !important; }
   body { min-height: 0; }
-  body > footer, .skip-link, .designation, .designation-frame { display: none !important; }
+  body > footer, .skip-link { display: none !important; }
   .link { text-decoration: none; }
 }
 `;

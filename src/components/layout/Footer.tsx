@@ -1,6 +1,5 @@
 import { SITE } from "@/content/site";
 import type { Content } from "@/content";
-import { DesignationsToggle } from "@/components/diorama/DesignationsToggle";
 
 export function Footer({ content: c }: { content: Content }) {
   const year = 2026;
@@ -13,12 +12,6 @@ export function Footer({ content: c }: { content: Content }) {
         <a className="link" href={SITE.diorama.docs} target="_blank" rel="noopener">
           {c.footer.made}
         </a>
-        <a className="link" href={SITE.source} target="_blank" rel="noopener">
-          {c.footer.source}
-        </a>
-        <span className="md:ml-auto">
-          <DesignationsToggle show={c.ui.designations.show} hide={c.ui.designations.hide} hint={c.ui.designations.hint} />
-        </span>
       </div>
     </footer>
   );

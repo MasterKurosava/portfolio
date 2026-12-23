@@ -367,31 +367,6 @@ body {
   }
 }
 
-/* «Показать разметку»: every Diorama element labelled with its markup. */
-.designation {
-  position: absolute;
-  z-index: 2147483000;
-  pointer-events: none;
-  padding: 0.22rem 0.5rem;
-  border-radius: 6px;
-  background: var(--spot);
-  color: var(--spot-ink);
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 0.75rem;
-  line-height: 1.3;
-  white-space: nowrap;
-  transform: translateY(-100%);
-}
-
-.designation-frame {
-  position: absolute;
-  z-index: 2147483000;
-  pointer-events: none;
-  border-radius: 8px;
-  outline: 1px dashed var(--spot);
-  outline-offset: 3px;
-}
-
 .part {
   display: grid;
   grid-template-columns: auto 1fr;

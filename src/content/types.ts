@@ -38,7 +38,6 @@ export interface Content {
     nav: { spec: string; work: string; stack: string; projects: string; contact: string };
     menu: string;
     lang: { label: string; other: string; otherName: string };
-    designations: { show: string; hide: string; hint: string };
     of: string;
     doc: string;
     developer: string;
@@ -130,5 +129,5 @@ export interface Content {
     cvPdf: string;
     referees: string;
   };
-  footer: { made: string; source: string; diorama: string };
+  footer: { made: string; diorama: string };
 }
