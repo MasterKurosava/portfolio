@@ -44,7 +44,6 @@ export function WorkSheet({ content: c }: { content: Content }) {
         labelledBy="whitewill-title"
         set="set-city"
         alt={sync.cityAlt}
-        bridge={["house", "house"]}
         data={{ "data-markets": MARKETS.map((m) => sync.markers[m.id]).join("|") }}
       >
         <Panel>
@@ -53,7 +52,10 @@ export function WorkSheet({ content: c }: { content: Content }) {
           <p className="fine">{sync.figure}</p>
         </Panel>
         <Panel>
-          <Points points={ww.points} />
+          <Points points={ww.points.slice(0, 3)} />
+        </Panel>
+        <Panel>
+          <Points points={ww.points.slice(3)} />
         </Panel>
         <Panel>
           <p className="display peak">{sync.key}</p>
@@ -61,7 +63,7 @@ export function WorkSheet({ content: c }: { content: Content }) {
           <p className="lede">{sync.cityCaption}</p>
         </Panel>
         <Panel>
-          <QuoteBlock quote={w.quotes.whitewill} content={c} brief />
+          <QuoteBlock quote={w.quotes.whitewill} content={c} />
           <Link href="/work/whitewill" className="btn">
             {ww.link}
             <ArrowRight aria-hidden />
@@ -69,7 +71,7 @@ export function WorkSheet({ content: c }: { content: Content }) {
         </Panel>
       </Chapter>
 
-      <Chapter id="voton" theme="ch-voton" labelledBy="voton-title" set="set-blocks" alt={w.voton.setAlt} bridge={["parcel", "block"]}>
+      <Chapter id="voton" theme="ch-voton" labelledBy="voton-title" set="set-blocks" alt={w.voton.setAlt}>
         <Panel>
           <CompanyHead id="voton" title={w.voton.title} />
           <p className="lede">{rich(w.voton.text[0])}</p>
@@ -88,7 +90,9 @@ export function WorkSheet({ content: c }: { content: Content }) {
             {w.voton.link}
             <ArrowRight aria-hidden />
           </a>
-          <QuoteBlock quote={w.quotes.voton} content={c} brief />
+        </Panel>
+        <Panel>
+          <QuoteBlock quote={w.quotes.voton} content={c} />
         </Panel>
       </Chapter>
 
@@ -98,7 +102,6 @@ export function WorkSheet({ content: c }: { content: Content }) {
         labelledBy="teknolab-title"
         set="set-market"
         alt={w.teknolab.setAlt}
-        bridge={["block", "fruit"]}
         data={{ "data-rows": JSON.stringify(chart.rows), "data-competitor": chart.competitor, "data-seller": chart.seller }}
       >
         <Panel>
@@ -108,7 +111,9 @@ export function WorkSheet({ content: c }: { content: Content }) {
         <Panel>
           <p className="lede">{rich(w.teknolab.text[1])}</p>
           <p className="fine">{w.teknolab.figure}</p>
-          <QuoteBlock quote={w.quotes.teknolab} content={c} brief />
+        </Panel>
+        <Panel>
+          <QuoteBlock quote={w.quotes.teknolab} content={c} />
         </Panel>
       </Chapter>
     </>

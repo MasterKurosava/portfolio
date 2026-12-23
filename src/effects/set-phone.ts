@@ -1,7 +1,6 @@
 // set-phone: the last screen. A call is the easiest way to reach Mikhail, so a desk phone stands
 // there and rings now and then, and at once under the pointer. A paper plane circles it: Telegram.
 import { BufferAttribute, BufferGeometry, CatmullRomCurve3, CylinderGeometry, DoubleSide, ExtrudeGeometry, MeshStandardNodeMaterial, Shape, SphereGeometry, TubeGeometry, Vector3 } from "three/webgpu";
-import { play } from "@/lib/sound";
 import { makeSet, outBack, seg } from "@/sets/engine";
 
 export default makeSet(
@@ -90,7 +89,6 @@ export default makeSet(
       const cycle = f.time % 5;
       const want = f.reduced ? 0 : f.hit ? 1 : cycle > 1 && cycle < 2.4 ? 1 : 0;
       ringing += (want - ringing) * (1 - Math.exp(-f.delta * 14));
-      if (want && ringing > 0.5) play("ring");
       const shake = Math.sin(f.time * 62) * ringing;
       handset.position.set(0, 2.36 + ringing * 0.12 + Math.abs(shake) * 0.06, -0.72);
       handset.rotation.z = shake * 0.055;

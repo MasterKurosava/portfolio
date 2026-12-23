@@ -36,8 +36,6 @@ export interface CasePart {
 export interface WhitewillCase {
   meta: CaseMeta;
   headline: string;
-  /** What the 3D set shows, for screen readers. */
-  setAlt: string;
   lead: string;
   facts: { caption: string; rows: SpecRow[] };
   work: {
@@ -116,7 +114,6 @@ const casesRu: Cases = {
       crumb: "Whitewill",
       imageAlt: "Страница жилого комплекса на сайте Whitewill",
     },
-    setAlt: "Семь разноцветных этажей складываются в один дом, фасад собирается из блоков, рядом едут медленный и быстрый лифты",
     headline: "Whitewill: семь каталогов недвижимости на Laravel и Vue 3 без простоя",
     lead:
       "Whitewill продаёт недвижимость на семи рынках, и у каждого был свой каталог на Blade и jQuery. За два года я свёл их в одно приложение на Laravel, Inertia.js и Vue 3 и сделал блок-конструктор для страниц объектов. Объекты загружаются в каталог сами, из внешней базы.",
@@ -154,7 +151,7 @@ const casesRu: Cases = {
       speed: {
         id: "ww-speed",
         no: "2.3",
-        title: "Загрузка страниц: с 10⁠–⁠15 секунд до 2⁠–⁠4",
+        title: "Загрузка страниц: с 10⁠–⁠15 секунд до 2⁠–⁠4",
         text: [
           "Страницы каталога открывались по 10⁠–⁠15 секунд.",
           "Я добавил многоуровневый кеш в Redis и переписал тяжёлые запросы к MySQL. Нашёл и убрал запросы N+1.",
@@ -376,7 +373,6 @@ const casesEn: Cases = {
       crumb: "Whitewill",
       imageAlt: "A residential complex page on the Whitewill site",
     },
-    setAlt: "Seven floors of different colours line up into one house, its front is put together from blocks, and a slow and a fast lift run beside it",
     headline: "Whitewill: seven real estate catalogs moved to Laravel and Vue 3 with no downtime",
     lead:
       "Whitewill sells property in seven markets, and each one had its own catalog on Blade and jQuery. Over two years I merged them into one Laravel, Inertia.js and Vue 3 application and built a block constructor for property pages. Listings arrive in the catalog on their own, from an external database.",

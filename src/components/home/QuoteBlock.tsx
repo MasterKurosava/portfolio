@@ -6,17 +6,15 @@ import type { Content, Quote } from "@/content";
  * lines with a soft fade, the disclosure comes right under them, and opening it shows the whole
  * text in their place.
  */
-export function QuoteBlock({ quote: q, content: c, brief = false }: { quote: Quote; content: Content; brief?: boolean }) {
-  // Beside a set one sentence is enough; the whole text is a tap away.
-  const lines = brief ? q.excerpt.slice(0, 1) : q.excerpt;
+export function QuoteBlock({ quote: q, content: c }: { quote: Quote; content: Content }) {
   return (
     <figure className="quote m-0 border-t border-[var(--hair)] pt-8 max-md:pt-6">
       <blockquote className="quote-text">
-        {lines.map((sentence, i) => (
+        {q.excerpt.map((sentence, i) => (
           <p key={i} className="m-0 [&+p]:mt-3">
             {i === 0 ? "«" : ""}
             {sentence}
-            {i === lines.length - 1 ? "»" : ""}
+            {i === q.excerpt.length - 1 ? "»" : ""}
           </p>
         ))}
       </blockquote>

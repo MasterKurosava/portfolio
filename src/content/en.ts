@@ -13,7 +13,6 @@ export const en: Content = {
     skip: "Skip to content",
     nav: { spec: "In short", work: "Experience", stack: "Stack", projects: "Own projects", contact: "Contact" },
     menu: "Sections",
-    sound: { on: "Turn sound on", off: "Turn sound off" },
     lang: { label: "Language", other: "RU", otherName: "Русский" },
     of: "of",
     doc: "Portfolio",

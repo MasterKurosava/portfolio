@@ -11,59 +11,64 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-/** The paint of the first screen in fixed values: satori cannot read the site's CSS variables. */
-const TOMATO = "#ff5a36";
-const DARK = "#260800";
-const CREAM = "#fff1e6";
-const YELLOW = "#ffc928";
-/** The letters' side, down and to the right, as in the 3D set. */
-const SIDE = Array.from({ length: 12 }, (_, i) => `${i + 1}px ${i + 1}px 0 #c93a1a`).join(", ");
+/** Dark stage in fixed values: satori cannot read the site's CSS variables. */
+const GROUND = "#121110";
+const INK = "#f0ede6";
+const SOFT = "#bdb8ae";
+const SPOT = "#f2b45a";
 
 const COPY = {
   ru: {
-    name: ["МИХАИЛ", "КАЛАЧЁВ"],
+    name: ["Михаил", "Калачёв"],
     role: "Fullstack-разработчик · Laravel, Vue 3, TypeScript",
     facts: "5 лет · Алматы · офис, гибрид или удалённо",
   },
   en: {
-    name: ["MIKHAIL", "KALACHEV"],
+    name: ["Mikhail", "Kalachev"],
     role: "Fullstack developer · Laravel, Vue 3, TypeScript",
     facts: "5 years · Almaty · office, hybrid or remote",
   },
 } as const;
 
-/** Static fonts (satori does not read variable ones), Latin and Cyrillic only. */
-const font = (name: string) => readFile(join(process.cwd(), `src/assets/fonts/${name}.ttf`));
+/** Static instances of Geologica (satori does not read variable fonts), Latin and Cyrillic only. */
+function font(weight: 500 | 800) {
+  return readFile(join(process.cwd(), `src/assets/fonts/Geologica-${weight}.ttf`));
+}
 
 export async function GET(_request: Request, { params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = COPY[locale === "en" ? "en" : "ru"];
-  const [medium, extraBold, dela, photo] = await Promise.all([
-    font("Geologica-500"),
-    font("Geologica-800"),
-    font("DelaGothicOne"),
-    readFile(join(process.cwd(), "src/assets/og-standee.png")),
-  ]);
+  const [medium, extraBold] = await Promise.all([font(500), font(800)]);
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", backgroundColor: TOMATO, color: DARK, fontFamily: "Geologica" }}>
-        <div style={{ position: "absolute", right: 40, bottom: 128, width: 300, height: 300, borderRadius: 300, backgroundColor: YELLOW, display: "flex" }} />
-        {/* eslint-disable-next-line jsx-a11y/alt-text */}
-        <img src={`data:image/png;base64,${photo.toString("base64")}`} width={580} height={490} style={{ position: "absolute", right: -10, bottom: 128 }} />
-        <div style={{ position: "absolute", left: 56, top: 150, display: "flex", flexDirection: "column", fontFamily: "Dela", color: CREAM }}>
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "64px 72px",
+          backgroundColor: GROUND,
+          backgroundImage: "radial-gradient(circle at 85% 0%, rgba(242, 180, 90, 0.24), rgba(18, 17, 16, 0) 55%)",
+          color: INK,
+          fontFamily: "Geologica",
+        }}
+      >
+        <div style={{ display: "flex", flexDirection: "column" }}>
           {t.name.map((line) => (
-            <div key={line} style={{ display: "flex", fontSize: 118, lineHeight: 1.12, letterSpacing: -4, textShadow: SIDE }}>
+            <div key={line} style={{ fontSize: 156, fontWeight: 800, lineHeight: 0.92, letterSpacing: -6, display: "flex" }}>
               {line}
             </div>
           ))}
         </div>
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 128, padding: "0 60px", display: "flex", alignItems: "center", justifyContent: "space-between", backgroundColor: DARK, color: CREAM }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <div style={{ display: "flex", fontSize: 32, fontWeight: 800 }}>{t.role}</div>
-            <div style={{ display: "flex", fontSize: 25, fontWeight: 500, color: "#ffc9b5" }}>{t.facts}</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <div style={{ display: "flex", fontSize: 36, fontWeight: 500, color: SPOT }}>{t.role}</div>
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30, fontWeight: 500, color: SOFT }}>
+            <span>{t.facts}</span>
+            <span style={{ color: INK, fontWeight: 800 }}>kalachev.dev</span>
           </div>
-          <div style={{ display: "flex", fontSize: 32, fontWeight: 800, color: YELLOW }}>kalachev.dev</div>
         </div>
       </div>
     ),
@@ -72,7 +77,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ loc
       fonts: [
         { name: "Geologica", data: medium, weight: 500, style: "normal" },
         { name: "Geologica", data: extraBold, weight: 800, style: "normal" },
-        { name: "Dela", data: dela, weight: 400, style: "normal" },
       ],
     },
   );

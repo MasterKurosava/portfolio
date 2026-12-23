@@ -3,24 +3,20 @@ import type { EffectEntries } from '@dioramajs/diorama'
 
 export const effects: EffectEntries = {
   'set-blocks': () => import('./effects/set-blocks'),
-  'set-bridge': () => import('./effects/set-bridge'),
   'set-city': () => import('./effects/set-city'),
   'set-hero': { load: () => import('./effects/set-hero'), intro: true },
   'set-market': () => import('./effects/set-market'),
   'set-phone': () => import('./effects/set-phone'),
   'set-stack': () => import('./effects/set-stack'),
-  'set-tower': () => import('./effects/set-tower'),
 }
 
 declare module '@dioramajs/diorama' {
   interface SiteEffects {
     'set-blocks': typeof import('./effects/set-blocks').default
-    'set-bridge': typeof import('./effects/set-bridge').default
     'set-city': typeof import('./effects/set-city').default
     'set-hero': typeof import('./effects/set-hero').default
     'set-market': typeof import('./effects/set-market').default
     'set-phone': typeof import('./effects/set-phone').default
     'set-stack': typeof import('./effects/set-stack').default
-    'set-tower': typeof import('./effects/set-tower').default
   }
 }

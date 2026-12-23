@@ -107,8 +107,6 @@ export interface SetOptions {
   /** Colour of the shadows on the floor: the chapter's own hue, much darker. */
   shadow: string;
   shadowOpacity?: number;
-  /** false: nothing stands on the ground, so no shadows are drawn on it. */
-  floor?: boolean;
   fov?: number;
   /** Half the side of the square of floor the sun casts shadows on. */
   reach?: number;
@@ -152,7 +150,7 @@ export function makeSet(options: SetOptions, build: (kit: Kit) => Update | Promi
     const floor = new Mesh(new PlaneGeometry(120, 120), floorMaterial);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
-    if (options.floor !== false) scene.add(floor);
+    scene.add(floor);
 
     const chapter = (element.closest("[data-chapter]") ?? element) as HTMLElement;
 

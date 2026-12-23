@@ -2,7 +2,6 @@
 // price on the board, the seller's board answers a moment later a little lower, and the buyers walk
 // over. The prices are the made-up ones of the table in the page.
 import { CapsuleGeometry, CylinderGeometry, Mesh, MeshStandardNodeMaterial, PlaneGeometry, SphereGeometry, type Group } from "three/webgpu";
-import { play } from "@/lib/sound";
 import { makeSet, mix, outBack, seeded, seg, smooth } from "@/sets/engine";
 
 const ROUND = 4.4;
@@ -82,7 +81,6 @@ export default makeSet(
         show(next: number) {
           if (next === value) return;
           value = next;
-          play("clack", side);
           art.redraw();
         },
       };

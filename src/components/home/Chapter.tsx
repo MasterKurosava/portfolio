@@ -9,7 +9,6 @@ export function Chapter({
   set,
   data = {},
   alt,
-  bridge,
   children,
 }: {
   id: string;
@@ -21,13 +20,10 @@ export function Chapter({
   data?: Record<string, string>;
   /** What the set shows, for readers who do not see it. */
   alt: string;
-  /** What falls in from the chapter above: from its things into this one's. */
-  bridge?: [from: string, to: string];
   children: React.ReactNode;
 }) {
   return (
     <section id={id} aria-labelledby={labelledBy} className={`chapter set-chapter ${theme}`} data-chapter>
-      {bridge ? <Bridge from={bridge[0]} to={bridge[1]} /> : null}
       <div className="stage">
         <div className="stage-set" role="img" aria-label={alt} data-dio={set} {...data} />
       </div>
@@ -42,9 +38,4 @@ export function Panel({ children, className = "" }: { children: React.ReactNode;
       <div className="panel-in">{children}</div>
     </div>
   );
-}
-
-/** Things of one chapter tumbling over the border into the next (`set-bridge`). */
-export function Bridge({ from, to }: { from: string; to: string }) {
-  return <div className="bridge" aria-hidden data-chapter data-dio="set-bridge" data-from={from} data-to={to} />;
 }

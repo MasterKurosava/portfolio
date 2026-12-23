@@ -4,7 +4,6 @@ import { Color, InstancedMesh, Matrix4, Quaternion, Euler, Vector3 } from "three
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { MeshStandardNodeMaterial } from "three/webgpu";
 import type { BufferGeometry } from "three/webgpu";
-import { play } from "@/lib/sound";
 import { makeSet, mix, outBack, outCubic, seeded, seg, smooth } from "@/sets/engine";
 
 const N = 4;
@@ -32,7 +31,7 @@ export default makeSet(
       const s: [number, number] = [Math.cos(a) * r, Math.sin(a) * r];
       if (ground.every((o) => Math.hypot(o[0] - s[0], o[1] - s[1]) > 1.32)) ground.push(s);
     }
-    const blocks: { home: Vector3; loose: Vector3; spin: Euler; order: number; paint: Color; seed: number; set: boolean }[] = [];
+    const blocks: { home: Vector3; loose: Vector3; spin: Euler; order: number; paint: Color; seed: number }[] = [];
     for (let y = 0; y < N; y++)
       for (let z = 0; z < N; z++)
         for (let x = 0; x < N; x++) {
@@ -46,7 +45,6 @@ export default makeSet(
             order: (y + random() * 0.6) / N,
             paint: PAINT[Math.floor(random() ** 1.3 * PAINT.length)],
             seed: random(),
-            set: false,
           });
         }
     const m4 = new Matrix4();
@@ -58,15 +56,11 @@ export default makeSet(
     const middle = new Vector3(0, 0.5 + ((N - 1) / 2) * STEP, 0);
 
     return (f) => {
-      const build = f.reduced ? 1 : f.tall ? seg(f.p, 0.2, 0.62) : seg(f.p, 0.06, 0.72);
+      const build = f.reduced ? 1 : f.tall ? seg(f.p, 0.2, 0.62) : seg(f.p, 0.02, 0.5);
       const alive = f.reduced ? 0 : smooth(seg(build, 0.9, 1));
       blocks.forEach((b, i) => {
         const k = seg(build, b.order * 0.72, b.order * 0.72 + 0.28);
         const move = smooth(k);
-        if (k >= 1 !== b.set) {
-          b.set = k >= 1;
-          if (b.set) play("knock", b.order);
-        }
         const drop = f.reduced ? 1 : outCubic(seg(f.enter, 0.2 + b.seed * 0.4, 0.55 + b.seed * 0.4));
         at.lerpVectors(b.loose, b.home, move);
         at.y += Math.sin(move * Math.PI) * 2.6 + (1 - drop) * 7;

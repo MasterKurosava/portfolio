@@ -3,7 +3,6 @@
 // chapters below: a tower, blocks, a price tag, a phone. A letter under the pointer hops.
 import { ExtrudeGeometry, Shape, ShapePath, CylinderGeometry, SphereGeometry, ConeGeometry, TorusGeometry, PlaneGeometry, Mesh, MeshStandardNodeMaterial, DoubleSide, type Group, type Object3D } from "three/webgpu";
 import letters from "@/sets/letters.json";
-import { play } from "@/lib/sound";
 import { makeSet, mix, outBack, outCubic, seg, smooth } from "@/sets/engine";
 
 export const intro = true;
@@ -114,12 +113,6 @@ export default makeSet(
     scene.add(stair);
 
     let clock = -1;
-    // Sound turned on: the letters hop one after another, each with its knock.
-    let wave = -1;
-    const start = () => (wave = 0);
-    window.addEventListener("portfolio:sound", start);
-    kit.own({ dispose: () => window.removeEventListener("portfolio:sound", start) });
-    let touched: unknown = null;
     let rowScale = 1;
     let laid = "";
     let figureAt = { x: 0, z: 0, h: 1 };
@@ -160,19 +153,11 @@ export default makeSet(
       else if (!covered) clock = clock < 0 ? 0 : clock + f.delta;
       const t = Math.max(0, clock);
 
-      if (wave >= 0) wave = wave > 3 ? -1 : wave + f.delta;
-      if (f.hit !== touched) {
-        touched = f.hit;
-        const l = all.find((o) => o.mesh === f.hit);
-        if (l) play("knock", l.i / all.length);
-      }
       for (const l of all) {
         const [x, z, y] = l.pivot.userData.home as [number, number, number];
         const k = seg(t, 0.1 + l.i * 0.065, 0.75 + l.i * 0.065);
         const fall = outBack(k);
-        const turn = wave - l.i * 0.085;
-        if (wave >= 0 && turn >= 0 && turn < f.delta) play("knock", l.i / all.length);
-        const over = f.hit === l.mesh || (wave >= 0 && turn > 0 && turn < 0.16);
+        const over = f.hit === l.mesh;
         l.hop += ((over ? 1 : 0) - l.hop) * (1 - Math.exp(-f.delta * (over ? 14 : 5)));
         // Leaving the screen, the letters tip back one after another.
         const tip = smooth(seg(f.p, 0.62 + (l.i % 7) * 0.02, 1));

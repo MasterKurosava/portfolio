@@ -210,17 +210,14 @@
 .stage { position: sticky; top: 0; align-self: start; height: 100svh; overflow: clip; }
 .stage-set { position: absolute; inset: 0; }
 .panels { position: relative; width: 100%; pointer-events: none; }
-.bridge { position: absolute; left: 0; right: 0; top: -55svh; height: 110svh; pointer-events: none; }
-.set-chapter > .bridge { grid-area: auto; }
-@media (min-width: 768px) { #stack .panel { min-height: 76svh; } }
 .panel { display: grid; align-items: center; min-height: 100svh; padding-block: 5.5rem 3rem; }
 .panel-in { display: grid; gap: 1.5rem; justify-items: start; width: min(41%, 34rem); pointer-events: auto; }
 .company { display: grid; gap: 0.9rem; margin: 0; font-weight: 400; }
 .company > .display { font-size: clamp(2.75rem, 5.6vw, 5.25rem); line-height: 1; }
 .company-what { max-width: 24ch; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
-.points { display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
-.points h3 { margin: 0; font-size: clamp(1.125rem, 1.4vw, 1.25rem); font-weight: 750; line-height: 1.2; letter-spacing: -0.01em; }
-.points p { margin: 0.2rem 0 0; max-width: 52ch; font-size: 1rem; line-height: 1.45; color: var(--ink-soft); }
+.points { display: grid; gap: 1.75rem; margin: 0; padding: 0; list-style: none; }
+.points h3 { margin: 0; font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 750; line-height: 1.2; letter-spacing: -0.01em; }
+.points p { margin: 0.4rem 0 0; max-width: 46ch; line-height: 1.5; color: var(--ink-soft); }
 .peak { margin: 0; font-size: clamp(3rem, 5.8vw, 5.5rem); line-height: 1; color: var(--spot); white-space: nowrap; }
 .peak-label { margin: -0.75rem 0 0; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 700; }
 .years { display: grid; gap: 0.6rem; margin: 0; font-size: 1.125rem; }
@@ -272,10 +269,6 @@
 .site-nav { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; font-weight: 550; }
 .site-nav a { display: block; padding: 0.55rem 0.8rem; border-radius: 999px; transition: background-color 160ms; }
 .site-nav a:hover { background: #4d1a0c; }
-.site-bar .sound { display: grid; place-items: center; width: 44px; height: 40px; margin-left: auto; border: 0; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; transition: background-color 160ms; }
-.site-bar .sound:hover { background: #4d1a0c; }
-.site-bar .sound svg { width: 20px; height: 20px; }
-.site-bar .sound + .lang { margin-left: -1.25rem; }
 .site-bar .lang { display: grid; place-items: center; min-width: 44px; min-height: 40px; margin-left: auto; border-radius: 999px; background: #ff5a36; color: #260800; font-weight: 700; font-size: 0.875rem; }
 main.inner { padding-top: 5rem; }
 
@@ -312,20 +305,10 @@ main.inner { padding-top: 5rem; }
 
 /* ── Inner pages: the same display face on their headings ── */
 .sheet-title,
-main h1:not(.hero-name, .case-title) {
+main h1:not(.hero-name) {
   font-family: var(--font-dela), var(--font-onest), sans-serif !important;
   font-weight: 400 !important;
   letter-spacing: -0.02em !important;
 }
-main h1:not(.hero-name, .case-title) { font-size: clamp(2rem, 4.6vw, 4rem) !important; line-height: 1.06 !important; }
+main h1:not(.hero-name) { font-size: clamp(2rem, 4.6vw, 4rem) !important; line-height: 1.06 !important; }
 .sheet-title { font-size: clamp(1.9rem, 4.4vw, 3.5rem); line-height: 1.06; }
-
-/* ── The Whitewill page ── */
-.case-title { margin: 0; font: 400 clamp(1.75rem, 3.1vw, 2.875rem) / 1.1 var(--font-dela), sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
-.case-sub { margin: 0; font-size: clamp(1.375rem, 2.1vw, 1.875rem); font-weight: 750; line-height: 1.18; letter-spacing: -0.015em; text-wrap: balance; }
-.case-part { display: grid; gap: 0.8rem; scroll-margin-top: 6rem; }
-.case-part p { margin: 0; max-width: 52ch; color: var(--ink-soft); }
-.case-key { display: grid; gap: 0.5rem; margin: 0; font-weight: 600; }
-.case-key b { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 400; line-height: 1; color: var(--spot); white-space: nowrap; }
-.case-key s { color: var(--ink-mute); text-decoration-thickness: 0.07em; }
-.case-key i { margin-right: 0.18em; font-style: normal; }
