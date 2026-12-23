@@ -20,6 +20,7 @@ export const ru: Content = {
     skip: "Перейти к содержанию",
     nav: { spec: "Коротко", work: "Опыт", stack: "Стек", projects: "Свои проекты", contact: "Связь" },
     menu: "Разделы",
+    sound: { on: "Включить звук", off: "Выключить звук" },
     lang: { label: "Язык", other: "EN", otherName: "English" },
     of: "из",
     doc: "Портфолио",

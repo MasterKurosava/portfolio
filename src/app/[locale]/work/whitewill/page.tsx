@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ArrowRight, Phone, Send } from "lucide-react";
 import { getContent } from "@/content";
-import { getCases } from "@/content/cases";
+import { type CasePart, getCases } from "@/content/cases";
 import { SITE } from "@/content/site";
 import { Link } from "@/lib/i18n/navigation";
 import { absoluteUrl, localeUrl, resolveSiteOrigin } from "@/lib/site";
 import { Sheet } from "@/components/sheet/Sheet";
 import { QuoteBlock } from "@/components/home/QuoteBlock";
-import { CaseHead } from "@/components/case/CaseHead";
-import { PartSection, KEY_NUMBER } from "@/components/case/PartSection";
+import { Chapter, Panel } from "@/components/home/Chapter";
 import { SpecTable } from "@/components/case/SpecTable";
 import { JsonLd } from "@/components/case/JsonLd";
 import { CASE_DATE, caseMetadata } from "@/components/case/metadata";
@@ -22,6 +21,27 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return caseMetadata(locale, PATH, getCases(locale).whitewill.meta, IMAGE);
+}
+
+function CaseText({ part }: { part: CasePart }) {
+  return (
+    <div id={part.id} className="case-part">
+      <h2 className="case-sub">{part.title}</h2>
+      {part.text.map((t) => (
+        <p key={t}>{t}</p>
+      ))}
+    </div>
+  );
+}
+
+/** One piece of the work beside the tower: its key number, then the text. */
+function Part({ part, children }: { part: CasePart; children?: React.ReactNode }) {
+  return (
+    <Panel>
+      {children}
+      <CaseText part={part} />
+    </Panel>
+  );
 }
 
 export default async function WhitewillPage({ params }: Props) {
@@ -69,70 +89,54 @@ export default async function WhitewillPage({ params }: Props) {
     <>
       <JsonLd data={jsonLd} />
 
-      <CaseHead id="case" title={k.headline} titleClassName="text-[clamp(2rem,6vw,4.75rem)] leading-[1.02] tracking-[-0.03em]">
-        <div className="mt-6 grid gap-x-12 gap-y-10 md:mt-10 md:grid-cols-12">
-          <div className="grid content-start gap-4 md:col-span-6">
-            {/* The mobile action bar shows once this line has scrolled away. */}
-            <p id="hero-actions" className="m-0 text-ink-mute">
-              {ww.meta}
-            </p>
-            <p className="m-0 max-w-[60ch] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-[1.5] text-pretty">{k.lead}</p>
-          </div>
-          <div className="md:col-span-5 md:col-start-8" data-stream="edge">
-            <SpecTable caption={k.facts.caption} rows={k.facts.rows} />
-          </div>
-        </div>
-      </CaseHead>
+      <Chapter
+        id="case"
+        theme="ch-city"
+        labelledBy="case-title"
+        set="set-tower"
+        alt={k.setAlt}
+        data={{ "data-times": `${w.speed.from} ${w.speed.unit}|${w.speed.to} ${w.speed.unit}` }}
+      >
+        <Panel>
+          <h1 id="case-title" className="case-title">
+            {k.headline}
+          </h1>
+          {/* The mobile action bar shows once this line has scrolled away. */}
+          <p id="hero-actions" className="fine">
+            {ww.meta}
+          </p>
+          <p className="lede">{k.lead}</p>
+        </Panel>
+        <Part part={w.catalog}>
+          <p className="case-key">
+            <b className="display">7 <i>→</i> 1</b> {w.catalog.keyLabel}
+          </p>
+        </Part>
+        <Part part={w.pages} />
+        <Part part={w.speed}>
+          <p className="case-key" aria-hidden>
+            <b className="display">
+              <s>{w.speed.from}</s> <i>→</i> {w.speed.to} {w.speed.unit}
+            </b>
+          </p>
+        </Part>
+        <Part part={w.sync}>
+          <p className="case-key">
+            <b className="display">{w.sync.key}</b> {w.sync.keyLabel}
+          </p>
+        </Part>
+        <Panel>
+          <CaseText part={w.crm} />
+          <CaseText part={w.devops} />
+        </Panel>
+      </Chapter>
 
-      <Sheet id="done" no={2} title={w.title} content={c} stream="edge">
-        <div className="grid gap-12 md:gap-16">
-          <PartSection
-            part={w.catalog}
-            aside={
-              <p className="m-0">
-                <span className={KEY_NUMBER}>
-                  7<span className="mx-[0.12em] text-ink-mute">→</span>
-                  <span className="text-spot">1</span>
-                </span>
-                <span className="mt-3 block max-w-[26ch] text-ink-soft">{w.catalog.keyLabel}</span>
-              </p>
-            }
-          />
-          <PartSection part={w.pages} />
-          <PartSection
-            part={w.speed}
-            aside={
-              <p className="m-0 flex flex-nowrap items-end gap-x-[0.25em] whitespace-nowrap text-[0.78em] sm:text-[1em]" aria-hidden>
-                <span className={`${KEY_NUMBER} text-ink-mute`}>
-                  <span className="strike">{w.speed.from}</span>
-                  <span className="text-[0.45em] tracking-normal"> {w.speed.unit}</span>
-                </span>
-                <span className={`${KEY_NUMBER} text-ink-mute`}>→</span>
-                <span className={`${KEY_NUMBER} text-spot`}>
-                  {w.speed.to}
-                  <span className="text-[0.45em] tracking-normal"> {w.speed.unit}</span>
-                </span>
-              </p>
-            }
-          />
-          <PartSection
-            part={w.sync}
-            aside={
-              <p className="m-0">
-                <span className={`${KEY_NUMBER} block text-spot`}>
-                  {w.sync.key}
-                </span>
-                <span className="mt-3 block text-ink-soft">{w.sync.keyLabel}</span>
-              </p>
-            }
-          />
-          <PartSection part={w.crm} />
-          <PartSection part={w.devops} />
-        </div>
+      <Sheet id="facts" title={k.facts.caption} content={c}>
+        <SpecTable caption="" rows={k.facts.rows} />
       </Sheet>
 
       <Sheet id="recommendation" no={4} title={k.quote.title} intro={k.quote.intro} content={c}>
-        <div className="md:w-8/12" data-stream="beside">
+        <div className="md:w-8/12">
           <QuoteBlock quote={c.work.quotes.whitewill} content={c} />
         </div>
       </Sheet>
@@ -143,8 +147,7 @@ export default async function WhitewillPage({ params }: Props) {
             <Phone aria-hidden />
             <span className="num">{SITE.phone}</span>
           </a>
-          {/* Last in the row: the stream comes in from the right and ends on it. */}
-          <a className="btn btn-primary w-full sm:w-auto" href={SITE.telegramHref} target="_blank" rel="noopener" data-stream data-stream-end data-stream-width="4">
+          <a className="btn btn-primary w-full sm:w-auto" href={SITE.telegramHref} target="_blank" rel="noopener">
             <Send aria-hidden />
             {c.ui.actions.telegram}
           </a>

@@ -37,6 +37,7 @@ export interface Content {
     skip: string;
     nav: { spec: string; work: string; stack: string; projects: string; contact: string };
     menu: string;
+    sound: { on: string; off: string };
     lang: { label: string; other: string; otherName: string };
     of: string;
     doc: string;

@@ -1,6 +1,7 @@
 import { Link } from "@/lib/i18n/navigation";
 import type { Content } from "@/content";
 import { LocaleLink } from "./LocaleLink";
+import { SoundToggle } from "./SoundToggle";
 
 export function Header({ content: c }: { content: Content }) {
   const other = c.locale === "ru" ? "en" : "ru";
@@ -27,6 +28,7 @@ export function Header({ content: c }: { content: Content }) {
             ))}
           </ul>
         </nav>
+        <SoundToggle on={c.ui.sound.on} off={c.ui.sound.off} />
         <LocaleLink locale={other} label={c.ui.lang.other} title={c.ui.lang.otherName} />
       </div>
     </header>

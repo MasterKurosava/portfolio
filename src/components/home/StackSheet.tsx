@@ -6,7 +6,7 @@ import { Chapter, Panel } from "./Chapter";
 export function StackSheet({ content: c }: { content: Content }) {
   const s = c.stack;
   return (
-    <Chapter id="stack" theme="ch-stack" labelledBy="stack-title" set="set-stack" alt={s.setAlt}>
+    <Chapter id="stack" theme="ch-stack" labelledBy="stack-title" set="set-stack" alt={s.setAlt} bridge={["fruit", "crate"]}>
       <Panel>
         <h2 id="stack-title" className="display title">
           {s.title}

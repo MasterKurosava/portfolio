@@ -3,6 +3,7 @@ import { SITE } from "@/content/site";
 import { Link } from "@/lib/i18n/navigation";
 import type { Content } from "@/content";
 import { rich } from "@/components/case/rich";
+import { Bridge } from "./Chapter";
 import { Lab } from "./Lab";
 
 function Out({ href, children }: { href: string; children: React.ReactNode }) {
@@ -20,6 +21,7 @@ export function ProjectsSheet({ content: c }: { content: Content }) {
   const d = p.diorama;
   return (
     <section id="projects" aria-labelledby="projects-title" className="chapter ch-lab">
+      <Bridge from="crate" to="ember" />
       <div className="wrap lab-head">
         <h2 id="projects-title" className="display title">
           {p.title}

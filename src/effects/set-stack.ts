@@ -1,6 +1,7 @@
 // set-stack: a product in four floors, the interface on top and the pipeline at the bottom. The
 // floors come apart as the section opens; the one being read slides out of the pile.
 import { CylinderGeometry, type Group, type Mesh, type Object3D } from "three/webgpu";
+import { play } from "@/lib/sound";
 import { makeSet, mix, outBack, seg, smooth } from "@/sets/engine";
 
 const W = 5.4;
@@ -97,10 +98,15 @@ export default makeSet(
 
     const floors = [ui, server, data, ship];
     const out = [0, 0, 0, 0];
+    let reading = -1;
     return (f) => {
       const open = f.reduced ? 1 : f.tall ? smooth(seg(f.p, 0.2, 0.5)) : smooth(seg(f.p, 0, 0.12));
       // Which floor is being read: the copy has an opening panel and one per floor.
       const at = f.tall ? -1 : Math.round(f.p * 4) - 1;
+      if (at !== reading) {
+        reading = at;
+        play("whoosh", 1 - at / 4);
+      }
       const gap = mix(2.12, 2.62, open);
       let look = 1.5 * gap;
       floors.forEach((l, i) => {

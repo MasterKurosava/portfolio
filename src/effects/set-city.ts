@@ -5,6 +5,7 @@ import { attribute, floor, fract, hash, mix as tmix, step, uniform, vec2, vec3 }
 import type { Node } from "three/webgpu";
 import { BoxGeometry, BufferAttribute, BufferGeometry, Color, CylinderGeometry, InstancedMesh, Matrix4, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, PlaneGeometry, Vector3, type Group } from "three/webgpu";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { play } from "@/lib/sound";
 import { makeSet, mix, outBack, seeded, seg, smooth } from "@/sets/engine";
 
 const R = 1.72;
@@ -20,6 +21,7 @@ export default makeSet(
     const dusk = new Color("#04231c");
     const ground = new Color();
     let painted = -1;
+    let whole = false;
     kit.own({ dispose: () => chapter.style.removeProperty("--ground") });
     const names = (kit.element.dataset.markets ?? "").split("|");
     const light = uniform(0);
@@ -136,8 +138,8 @@ export default makeSet(
     const v = new Vector3();
 
     return (f) => {
-      const join = smooth(seg(f.p, f.tall ? 0.42 : 0.13, f.tall ? 0.62 : 0.36));
-      const night = smooth(seg(f.p, f.tall ? 0.6 : 0.52, f.tall ? 0.85 : 0.72));
+      const join = smooth(seg(f.p, f.tall ? 0.7 : 0.08, f.tall ? 0.88 : 0.28));
+      const night = smooth(seg(f.p, f.tall ? 0.84 : 0.42, f.tall ? 0.98 : 0.6));
       light.value = f.reduced ? 1 : mix(0.12, 1, night);
       sun.intensity = mix(2.7, 0.35, night);
       sky.intensity = mix(1.5, 0.5, night);
@@ -147,6 +149,11 @@ export default makeSet(
         painted = shade;
         chapter.style.setProperty("--ground", `#${ground.lerpColors(day, dusk, shade / 40).getHexString()}`);
       }
+      if (join > 0.97 !== whole) {
+        whole = join > 0.97;
+        if (whole) play("whoosh");
+      }
+      if (night > 0.3 && !f.reduced && Math.random() < f.delta * 4) play("chime", Math.random());
       for (const o of islands) {
         const rise = f.reduced ? 1 : outBack(seg(f.enter, 0.25 + o.i * 0.06, 0.62 + o.i * 0.06));
         const bob = f.reduced ? 0 : Math.sin(f.time * 1.1 + o.i * 1.9) * 0.1 * (1 - join);
